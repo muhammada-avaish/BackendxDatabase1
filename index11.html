@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backend Tutorial – Part 1: Node.js & Express.js</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.7;
+    }
+    h1, h2, h3 {
+      color: #007acc;
+    }
+    h1 {
+      border-bottom: 3px solid #007acc;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    pre {
+      background: #2d2d2d;
+      color: #000000;
+      padding: 1rem;
+      overflow-x: auto;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+    }
+    code {
+      background: #f0f0f0;
+      color: #222;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+    }
+    ul {
+      margin-left: 1.2rem;
+    }
+    .note {
+      background: #e7f3fe;
+      padding: 1rem;
+      border-left: 5px solid #2196f3;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Backend Development Tutorial – Part 1</h1>
+
+<h2>1. What is Backend Development?</h2>
+<p>Backend development refers to the server-side logic that powers websites and applications. It handles:
+<ul>
+  <li>Processing requests from users</li>
+  <li>Connecting to databases</li>
+  <li>Authentication and security</li>
+  <li>APIs and routing</li>
+</ul>
+</p>
+
+<h2>2. Introduction to Node.js</h2>
+<p><strong>Node.js</strong> is a runtime that lets you run JavaScript on the server. It uses the V8 engine and is asynchronous and event-driven.</p>
+
+<pre><code>// hello.js
+console.log("Hello from Node.js!");
+</code></pre>
+
+<p>Run it:</p>
+<pre><code>node hello.js</code></pre>
+
+<h2>3. Setting Up a Node.js Project</h2>
+<pre><code>mkdir my-backend-app
+cd my-backend-app
+npm init -y
+</code></pre>
+
+<h2>4. Installing Express.js</h2>
+<p><strong>Express.js</strong> is a minimal and flexible Node.js web application framework.</p>
+
+<pre><code>npm install express</code></pre>
+
+<h2>5. Your First Express Server</h2>
+<pre><code>// server.js
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+  res.send('Hello, world!');
+});
+
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`);
+});
+</code></pre>
+
+<h2>6. Routes and Middleware</h2>
+<pre><code>app.use(express.json());
+
+app.get('/about', (req, res) => {
+  res.send("About page");
+});
+
+app.post('/data', (req, res) => {
+  console.log(req.body);
+  res.send("Data received");
+});
+</code></pre>
+
+<h2>7. Folder Structure</h2>
+<pre><code>my-backend-app/
+├── server.js
+├── package.json
+├── routes/
+│   └── api.js
+├── controllers/
+├── models/
+└── public/
+</code></pre>
+
+<h2>8. Environment Variables</h2>
+<pre><code>npm install dotenv
+</code></pre>
+
+<pre><code>// .env
+PORT=3000
+
+// server.js
+require('dotenv').config();
+const port = process.env.PORT;
+</code></pre>
+
+<div class="note">
+  <strong>Next Up:</strong> In Part 2, we’ll cover connecting to databases like MongoDB, creating models, using Mongoose, and securing your APIs.
+</div>
+
+<hr />
+<p style="text-align:center; font-style:italic;">End of Backend Tutorial – Part 1</p>
+
+</body>
+</html>
